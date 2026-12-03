@@ -1,3 +1,5 @@
+**English** | [Українська](README.uk.md)
+
 # Laravel + React File Manager
 
 Full-stack web file manager combining a **Laravel 12** REST API backend with a **React 19 + TypeScript** SPA interface. Supports single and batch file operations, including on-the-fly ZIP archive generation for bulk downloads.
