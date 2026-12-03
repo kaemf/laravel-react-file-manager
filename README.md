@@ -1,4 +1,4 @@
-**English** | [Українська](README.uk.md)
+**English** | [Українська](README.uk.md) | [Русский](README.ru.md)
 
 # Laravel + React File Manager
 
@@ -69,3 +69,7 @@ npm start
 ```
 
 The React dev server runs on `http://localhost:3000` against the Laravel API on `http://127.0.0.1:8000`.
+
+## License
+
+[MIT](LICENSE)

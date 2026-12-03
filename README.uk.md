@@ -1,4 +1,4 @@
-[English](README.md) | **Українська**
+[English](README.md) | **Українська** | [Русский](README.ru.md)
 
 # Laravel + React File Manager
 
@@ -51,3 +51,7 @@ npm start
 ```
 
 Фронтенд працює на `http://localhost:3000`, бекенд — на `http://127.0.0.1:8000`.
+
+## Ліцензія
+
+[MIT](LICENSE)
