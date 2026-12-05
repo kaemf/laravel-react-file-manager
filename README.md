@@ -2,7 +2,11 @@
 
 # Laravel + React File Manager
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-2563eb?style=for-the-badge)](https://kaemf.github.io/laravel-react-file-manager/)
+
 Full-stack web file manager combining a **Laravel 12** REST API backend with a **React 19 + TypeScript** SPA interface. Supports single and batch file operations, including on-the-fly ZIP archive generation for bulk downloads.
+
+> **Live Demo:** [kaemf.github.io/laravel-react-file-manager](https://kaemf.github.io/laravel-react-file-manager/) — runs in interactive browser Demo Mode (virtual `localStorage` + client-side ZIP packaging). Full Laravel API remains completely intact for standard full-stack deployment.
 
 ## Stack
 
@@ -68,7 +72,7 @@ npm install
 npm start
 ```
 
-The React dev server runs on `http://localhost:3000` against the Laravel API on `http://127.0.0.1:8000`.
+The React dev server runs on `http://localhost:3000` against the Laravel API on `http://127.0.0.1:8000` (override via `REACT_APP_API_URL`, or run standalone UI demo with `REACT_APP_DEMO_MODE=true npm start`).
 
 ## License
 

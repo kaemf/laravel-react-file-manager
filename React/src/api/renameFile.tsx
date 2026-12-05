@@ -1,17 +1,25 @@
 import { getFileExtension } from "../helpers/fileExtension";
+import { API_BASE_URL, IS_DEMO_MODE } from './config';
+import { demoStorage } from './demoStorage';
 
 export default async function renameFile(fileName: string, newName: string) {
     try {
         if (!fileName || !newName) return false;
-        
-        await fetch(`http://127.0.0.1:8000/api/files/update/${fileName}`, {
+
+        const fullNewName = `${newName}${getFileExtension(fileName)}`;
+
+        if (IS_DEMO_MODE) {
+            return demoStorage.renameFile(fileName, fullNewName);
+        }
+
+        await fetch(`${API_BASE_URL}/update/${encodeURIComponent(fileName)}`, {
             method: 'PUT',
             headers: {
-              'Content-Type': 'application/json',
+                'Content-Type': 'application/json',
             },
-            body: JSON.stringify({ name: `${newName}${getFileExtension(fileName)}` })
+            body: JSON.stringify({ name: fullNewName })
         });
-        
+
         return true;
     } catch (e) {
         console.log(e);

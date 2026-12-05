@@ -2,7 +2,11 @@
 
 # Laravel + React File Manager
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-2563eb?style=for-the-badge)](https://kaemf.github.io/laravel-react-file-manager/)
+
 Full-stack вебовий файловий менеджер: REST API на **Laravel 12** та SPA-інтерфейс на **React 19 + TypeScript**. Підтримує одиночні та пакетні операції з файлами, зокрема формування ZIP-архівів на льоту для масового завантаження.
+
+> **Live Demo:** [kaemf.github.io/laravel-react-file-manager](https://kaemf.github.io/laravel-react-file-manager/) — інтерактивний Demo Mode у браузері (`localStorage` + клієнтське пакування ZIP). Повноцінний Laravel API повністю збережено для стандартного full-stack деплою.
 
 ## Стек
 
@@ -50,7 +54,7 @@ npm install
 npm start
 ```
 
-Фронтенд працює на `http://localhost:3000`, бекенд — на `http://127.0.0.1:8000`.
+Фронтенд працює на `http://localhost:3000`, бекенд — на `http://127.0.0.1:8000` (URL можна задати через `REACT_APP_API_URL`, або запустити автономне демо: `REACT_APP_DEMO_MODE=true npm start`).
 
 ## Ліцензія
 

@@ -1,8 +1,14 @@
 import axios from 'axios';
+import { API_BASE_URL, IS_DEMO_MODE } from './config';
+import { demoStorage } from './demoStorage';
 
 const handleDownload = async (fileName: string) => {
+    if (IS_DEMO_MODE) {
+        return demoStorage.downloadFile(fileName);
+    }
+
     try {
-        const response = await axios.get(`http://127.0.0.1:8000/api/files/download/${encodeURIComponent(fileName)}`, {
+        const response = await axios.get(`${API_BASE_URL}/download/${encodeURIComponent(fileName)}`, {
             responseType: 'blob',
         });
 
