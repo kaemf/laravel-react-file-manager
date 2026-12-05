@@ -6,7 +6,10 @@ export default async function renameFile(fileName: string, newName: string) {
     try {
         if (!fileName || !newName) return false;
 
-        const fullNewName = `${newName}${getFileExtension(fileName)}`;
+        const ext = getFileExtension(fileName);
+        const fullNewName = ext && newName.toLowerCase().endsWith(ext.toLowerCase())
+            ? newName
+            : `${newName}${ext}`;
 
         if (IS_DEMO_MODE) {
             return demoStorage.renameFile(fileName, fullNewName);

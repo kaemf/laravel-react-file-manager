@@ -13,7 +13,6 @@ import { useEffect, useState } from 'react';
 export default function Header() {
     const [clicked, setClicked] = useState(false);
     const [headerMenu, setHeaderMenu] = useState(false);
-    const [mobileMenuState, setMobileMenuState] = useState<number>(0);
 
     useEffect(() => {
         const add_menu = document.querySelector('.additional-menu'),
@@ -22,28 +21,28 @@ export default function Header() {
             clickedElement = document.querySelector('.item-course');
 
         if (add_menu) {
-            add_menu.classList.toggle('active');
+            add_menu.classList.toggle('active', clicked);
         }
 
         if (app_header){
-            app_header.classList.toggle('active');
+            app_header.classList.toggle('active', clicked);
         }
 
         if (arrow) {
-            arrow.classList.toggle('active');
+            arrow.classList.toggle('active', clicked);
         }
 
         if (clickedElement) {
-            clickedElement.classList.toggle('active');
-            clickedElement.classList.toggle('hoverd');
+            clickedElement.classList.toggle('active', clicked);
+            clickedElement.classList.toggle('hoverd', !clicked);
         }
     }, [clicked]);
 
     useEffect(() => {
-        const headerMenu = document.querySelector('.menu');
+        const menuEl = document.querySelector('.menu');
 
-        if (headerMenu) {
-            headerMenu.classList.toggle('active');
+        if (menuEl) {
+            menuEl.classList.toggle('active', headerMenu);
         }
     }, [headerMenu]);
 

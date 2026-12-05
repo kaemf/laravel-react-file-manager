@@ -348,7 +348,9 @@ export const demoStorage = {
     const renameMap = new Map<number, string>();
 
     slice.forEach((file, index) => {
-      renameMap.set(file.id, `${prefix}_${offset + index}`);
+      const dotIdx = file.name.lastIndexOf('.');
+      const ext = dotIdx > 0 ? file.name.slice(dotIdx) : '';
+      renameMap.set(file.id, `${prefix}_${offset + index}${ext}`);
     });
 
     const updated = files.map((file) =>

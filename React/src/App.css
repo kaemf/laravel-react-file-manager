@@ -2,6 +2,7 @@
 
 .App{
   background-color: #F4F9FF;
+  overflow-x: hidden;
 }
 
 .logo-img {
@@ -237,6 +238,8 @@
   padding: 12px 22px;
   color: white;
   text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
   box-shadow: 0px 3px 1px -2px #00000033, 0px 2px 2px 0px #00000024, 0px 1px 5px 0px #0000001F;
 }
 
@@ -410,7 +413,7 @@
   margin-top: 20px;
   gap: 20px;
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-start;
   flex-wrap: wrap;
 }
 
@@ -427,6 +430,11 @@
   transition: all .3s ease;
 }
 
+.file-item.bulk-selected{
+  border-color: #FFB600;
+  box-shadow: 0 0 0 2px rgba(255, 182, 0, 0.35);
+}
+
 .file-item:hover{
   border: 1px solid rgba(0, 0, 0, 1);
   -webkit-box-shadow: 0px 0px 20px -3px rgba(0,0,0,0.75);
@@ -434,10 +442,26 @@
   box-shadow: 0px 0px 20px -3px rgba(0,0,0,0.75);
 }
 
-.file-item:hover .aproove-block, .file-item:hover .toolkit-block{
+.file-item:hover .aproove-block,
+.file-item:hover .toolkit-block,
+.file-item.editing .aproove-block,
+.file-item.editing .toolkit-block{
   opacity: 1;
   visibility: visible;
   transform: translateY(0px);
+}
+
+.instrument-disabled{
+  opacity: 0.4;
+}
+
+@media (hover: none), (max-width: 768px) {
+  .file-item .aproove-block,
+  .file-item .toolkit-block{
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0px);
+  }
 }
 
 .file-icon{
@@ -1015,8 +1039,8 @@
 }
 
 .bulk-edit-field.active{
-  width: 60px;
-  padding: 4px;
+  width: 110px;
+  padding: 4px 6px;
   margin-right: 5px;
 }
 

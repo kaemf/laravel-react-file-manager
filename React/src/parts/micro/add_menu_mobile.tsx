@@ -1,27 +1,19 @@
-import { useEffect, useState } from "react";
-
 export default function AddMenuMobile() {
-    const [clicked, setClicked] = useState(false);
-
-    useEffect(() => {
-        const add_menu = document.querySelector('.additional-menu'),
-            app_header = document.querySelector('.App-header'),
-            clickedElement = document.querySelector('.additional-menu-mobile');
+    const handleClick = () => {
+        const add_menu = document.querySelector('.additional-menu');
+        const app_header = document.querySelector('.App-header');
+        const mobile_menu = document.querySelector('.additional-menu-mobile');
 
         if (add_menu) {
             add_menu.classList.toggle('active');
         }
-
-        if (app_header){
+        if (app_header) {
             app_header.classList.toggle('active');
         }
-
-        if (clickedElement) {
-            clickedElement.classList.toggle('active');
+        if (mobile_menu) {
+            mobile_menu.classList.remove('active');
         }
-    }, [clicked]);
-
-    const handleClick = () => { setClicked(!clicked); }
+    };
 
     return (
         <div className="additional-menu-mobile">
@@ -35,5 +27,5 @@ export default function AddMenuMobile() {
                 <div className="title">Аналітичний центр</div>
             </div>
         </div>
-    )
+    );
 }
